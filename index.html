@@ -8,6 +8,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('samkil-theme');
+        var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+        document.documentElement.setAttribute('data-theme', stored || (prefersLight ? 'light' : 'dark'));
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
   <style>
     :root {
       --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
@@ -228,6 +239,11 @@
       .header-email-btn { display: inline-flex; }
       .menu-toggle { display: none; }
     }
+
+    /* Theme toggle icon swap */
+    .theme-toggle .icon-sun { display: none; }
+    html[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+    html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 
     /* Mobile menu */
     .mobile-menu {
@@ -466,7 +482,7 @@
       width: 100%;
       aspect-ratio: 1;
       object-fit: cover;
-      border-radius: var(--radius-lg);
+      border-radius:50%;
     }
     .about-profile {
       margin-top: 2rem;
@@ -558,10 +574,10 @@
     }
     .project-img {
       overflow: hidden;
-      border-radius: var(--radius-lg);
+      border-radius:var(--color-stone-deep);
     }
     .project-img img {
-      width: 100%;
+      width: 50%;
       aspect-ratio: 16 / 10;
       object-fit: cover;
       transition: transform 500ms ease-out;
@@ -614,10 +630,10 @@
       .posters-grid { grid-template-columns: repeat(3, 1fr); }
     }
     .poster-card {
-      width: 100%;
+      width: 80%;
       overflow: hidden;
       border-radius: var(--radius-lg);
-      text-align: left;
+      text-align:center;
       color: inherit;
       cursor: pointer;
     }
@@ -626,6 +642,8 @@
       aspect-ratio: 3 / 4;
       object-fit: cover;
       transition: transform 500ms ease-out;
+      height: 80%;
+      border-radius: 30%;
     }
     .poster-card:hover img { transform: scale(1.05); }
     .poster-card .title {
@@ -675,10 +693,10 @@
       .dialog { padding: 1rem; }
     }
     .dialog img {
-      width: 100%;
+      width: 80%;
       max-height: 24rem;
       object-fit: contain;
-      border-radius: var(--radius-md);
+      border-radius:35%;
     }
     .dialog-header { margin-top: 1rem; padding: 0 0.25rem 0.5rem; }
     .dialog-header h3 {
@@ -843,62 +861,6 @@
       flex-wrap: wrap;
       gap: 0.75rem;
     }
-    .contact-form {
-      border-radius: var(--radius-lg);
-      background: var(--color-ink);
-      padding: 1.5rem;
-      color: var(--color-paper);
-    }
-    @media (min-width: 640px) {
-      .contact-form { padding: 2rem; }
-    }
-    .contact-form .form-title {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 500;
-    }
-    .contact-form .form-hint {
-      margin-top: 0.25rem;
-      font-size: 0.875rem;
-      color: var(--color-stone);
-    }
-    .form-row {
-      margin-top: 1.5rem;
-      display: grid;
-      gap: 1.25rem;
-    }
-    @media (min-width: 640px) {
-      .form-row { grid-template-columns: 1fr 1fr; }
-    }
-    .form-field {
-      display: grid;
-      gap: 0.5rem;
-    }
-    .form-field label {
-      font-size: 0.875rem;
-      color: var(--color-stone);
-    }
-    .form-field input,
-    .form-field textarea {
-      width: 100%;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--color-line);
-      background: var(--color-ink-soft);
-      color: var(--color-paper);
-      padding: 0.625rem 0.875rem;
-      font-family: inherit;
-      font-size: 0.875rem;
-      outline: none;
-      transition: border-color 150ms;
-    }
-    .form-field input:focus,
-    .form-field textarea:focus {
-      border-color: var(--color-sienna);
-    }
-    .form-field textarea {
-      resize: vertical;
-      min-height: 8rem;
-    }
 
     /* Footer */
     .site-footer {
@@ -952,6 +914,141 @@
     /* Icons (inline SVG helpers) */
     .icon { width: 1rem; height: 1rem; flex-shrink: 0; }
     .icon-sm { width: 0.875rem; height: 0.875rem; }
+
+    /* ============================================================
+       LIGHT THEME
+       ============================================================ */
+    html[data-theme="light"] {
+      --lt-page: #f7f3ec;
+      --lt-soft: #efe9df;
+      --lt-elevated: #ffffff;
+      --lt-text: #14120f;
+      --lt-muted: #5f5951;
+      --lt-line: rgba(20, 18, 15, 0.12);
+      --lt-line-strong: rgba(20, 18, 15, 0.22);
+    }
+
+    html[data-theme="light"] body {
+      background-color: var(--lt-page);
+      color: var(--lt-text);
+    }
+
+    /* Header */
+    html[data-theme="light"] .site-header.scrolled {
+      background: rgba(247, 243, 236, 0.92);
+      border-bottom-color: var(--lt-line);
+    }
+    html[data-theme="light"] .logo { color: var(--lt-text); }
+    html[data-theme="light"] .nav-link { color: var(--lt-muted); }
+    html[data-theme="light"] .nav-link:hover { color: var(--lt-text); background: rgba(20,18,15,0.06); }
+    html[data-theme="light"] .btn-ghost { color: var(--lt-text); }
+    html[data-theme="light"] .btn-ghost:hover { background: rgba(20,18,15,0.06); }
+    html[data-theme="light"] .btn-default { background: var(--lt-text); color: var(--lt-page); }
+    html[data-theme="light"] .btn-default:hover { background: #2a2620; }
+    html[data-theme="light"] .btn-outline { border-color: var(--lt-line-strong); color: var(--lt-text); }
+    html[data-theme="light"] .btn-outline:hover { background: rgba(20,18,15,0.06); }
+
+    /* Mobile menu */
+    html[data-theme="light"] .mobile-menu { background: var(--lt-page); }
+    html[data-theme="light"] .mobile-nav a { color: var(--lt-text); }
+
+    /* Hero */
+    html[data-theme="light"] .hero { background: var(--lt-page); }
+    html[data-theme="light"] .hero-overlay {
+      background: linear-gradient(to top, var(--lt-page) 0%, rgba(247,243,236,0.78) 40%, rgba(247,243,236,0.55) 100%);
+    }
+    html[data-theme="light"] .hero-overlay-top {
+      background: linear-gradient(to bottom, rgba(247,243,236,0.85), transparent);
+    }
+    html[data-theme="light"] .hero-meta,
+    html[data-theme="light"] .hero-tagline { color: var(--lt-muted); }
+    html[data-theme="light"] .hero h1 { color: var(--lt-text); }
+    html[data-theme="light"] .hero-role { color: var(--color-sienna-deep); }
+    html[data-theme="light"] .hero-stats { border-top-color: var(--lt-line); }
+    html[data-theme="light"] .hero-stats dt { color: var(--lt-muted); }
+    html[data-theme="light"] .hero-stats dd { color: var(--lt-text); }
+
+    /* About */
+    html[data-theme="light"] .about { background: var(--lt-elevated); color: var(--lt-text); }
+    html[data-theme="light"] .about-profile { color: var(--lt-muted); }
+    html[data-theme="light"] .about-meta .school { color: var(--lt-text); }
+    html[data-theme="light"] .about-meta .degree { color: var(--lt-muted); }
+    html[data-theme="light"] .about-meta .lang-list { color: var(--lt-text); }
+    html[data-theme="light"] .about-meta .lang-list span:last-child { color: var(--lt-muted); }
+    html[data-theme="light"] .section-kicker.ink { color: var(--color-sienna-deep); }
+    html[data-theme="light"] .section-title.ink { color: var(--lt-text); }
+    html[data-theme="light"] .badge-paper { border-color: var(--lt-line); color: var(--lt-muted); }
+
+    /* Work */
+    html[data-theme="light"] .work { background: var(--lt-page); }
+    html[data-theme="light"] .section-kicker.paper { color: var(--color-sienna-deep); }
+    html[data-theme="light"] .section-title.paper { color: var(--lt-text); }
+    html[data-theme="light"] .work-intro,
+    html[data-theme="light"] .project-summary,
+    html[data-theme="light"] .posters-section > p,
+    html[data-theme="light"] .poster-card .caption { color: var(--lt-muted); }
+    html[data-theme="light"] .project-title,
+    html[data-theme="light"] .posters-section h3,
+    html[data-theme="light"] .poster-card .title { color: var(--lt-text); }
+    html[data-theme="light"] .badge { border-color: var(--lt-line); color: var(--lt-muted); }
+
+    /* Skills */
+    html[data-theme="light"] .skills { background: var(--lt-soft); }
+    html[data-theme="light"] .skills-grid {
+      border-color: var(--lt-line);
+      background: var(--lt-line);
+    }
+    html[data-theme="light"] .skill-group { background: var(--lt-soft); }
+    html[data-theme="light"] .skill-group h3,
+    html[data-theme="light"] .experience h3 { color: var(--lt-text); }
+    html[data-theme="light"] .skill-group li {
+      color: var(--lt-muted);
+      border-bottom-color: var(--lt-line);
+    }
+    html[data-theme="light"] .experience { border-top-color: var(--lt-line); }
+    html[data-theme="light"] .experience .label { color: var(--color-sienna-deep); }
+    html[data-theme="light"] .experience .org { color: var(--lt-muted); }
+    html[data-theme="light"] .experience-points li {
+      background: var(--lt-elevated);
+      border-color: var(--lt-line);
+      color: var(--lt-muted);
+    }
+
+    /* Contact */
+    html[data-theme="light"] .contact { background: var(--lt-elevated); color: var(--lt-text); }
+    html[data-theme="light"] .contact-info > p { color: var(--lt-muted); }
+    html[data-theme="light"] .contact-list .label { color: var(--lt-muted); }
+    html[data-theme="light"] .contact-list a,
+    html[data-theme="light"] .contact-list .value { color: var(--lt-text); }
+    html[data-theme="light"] .contact-list svg { color: var(--color-sienna-deep); }
+    html[data-theme="light"] .btn-outline-ink {
+      border-color: var(--lt-line-strong);
+      color: var(--lt-text);
+    }
+    html[data-theme="light"] .btn-outline-ink:hover { background: rgba(20,18,15,0.06); }
+    html[data-theme="light"] .btn-ink {
+      background: var(--lt-text);
+      color: var(--lt-page);
+    }
+    html[data-theme="light"] .btn-ink:hover { background: #2a2620; }
+
+    /* Footer */
+    html[data-theme="light"] .site-footer {
+      background: var(--lt-page);
+      border-top-color: var(--lt-line);
+    }
+    html[data-theme="light"] .footer-inner p { color: var(--lt-muted); }
+
+    /* Dialog */
+    html[data-theme="light"] .dialog { background: var(--lt-elevated); }
+    html[data-theme="light"] .dialog-header h3 { color: var(--lt-text); }
+    html[data-theme="light"] .dialog-header p { color: var(--lt-muted); }
+
+    /* Toast */
+    html[data-theme="light"] .toast {
+      background: var(--lt-text);
+      color: var(--lt-page);
+    }
   </style>
 </head>
 <body>
@@ -968,6 +1065,10 @@
         <a href="#contact" class="nav-link">Contact</a>
       </nav>
       <div class="header-actions">
+        <button type="button" class="btn btn-ghost btn-icon theme-toggle" id="theme-toggle" aria-label="Switch to light mode">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
         <a href="mailto:samkil00mute@gmail.com" class="btn btn-default header-email-btn">Email Samuel</a>
         <button type="button" class="btn btn-ghost btn-icon menu-toggle" id="menu-toggle" aria-label="Open menu">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
@@ -991,13 +1092,14 @@
       <a href="#contact" data-close-menu>Contact</a>
     </nav>
     <a href="mailto:samkil00mute@gmail.com" class="btn btn-default" style="margin-top:2rem;width:100%" data-close-menu>Email Samuel</a>
+    <a href="my CV.pdf" download="Samuel-Kilonzo-Mutemi-CV.pdf" class="btn btn-outline" style="margin-top:0.75rem;width:100%" data-close-menu>Download CV</a>
   </div>
 
   <main>
     <!-- Hero -->
     <section id="top" class="hero">
       <div class="hero-bg">
-        <img src="ChatGPT Image Oct 3, 2026, 01_09_02 PM.png" alt="Dry savanna and acacia trees near Mwingi, Kitui County, at late afternoon" width="1792" height="1008" />
+        <img src="ChatGPT Image Dec 3, 2026, 02_45_55 PM.png" alt="the beauty view" width="1792" height="1008" />
         <div class="hero-overlay"></div>
         <div class="hero-overlay-top"></div>
       </div>
@@ -1044,7 +1146,7 @@
     <section id="about" class="about">
       <div class="section-inner about-grid">
         <div class="about-image">
-          <img src="cut.png" alt="Minimal acacia silhouette against a cream sky — SAMKIL mark" width="1408" height="1408" loading="lazy" />
+          <img src="cut.png" alt="passport" width="1408" height="1408" loading="lazy" />
         </div>
         <div class="about-body">
           <div class="section-heading">
@@ -1056,6 +1158,7 @@
           <div class="about-profile">
             <p>I am a second-year Computer Security and Forensics student who builds frontend websites and digital posters for local clients, with AI tools in the workflow when they make the work sharper.</p>
             <p>I am looking for professional experience — internships, freelance, or a team — where I can contribute practical web and design skills and keep growing as a technology professional.</p>
+            <p>I am the C.E.O Samkil Studios which is online-based company giving high quality design.</p>
           </div>
           <div class="about-meta">
             <div>
@@ -1138,28 +1241,23 @@
           <ul class="posters-grid">
             <li>
               <button type="button" class="poster-card" data-poster="weave">
-                <img src="Act Like a Noob, Play Like a Hacker 🎮🖤.jpg" alt="hacker game" width="1200" height="1600" loading="lazy" />
-                <span class="title">hackers Wallpapers</span>
-                <span class="caption">Creating impressing wallpapers for PC,for any person with a dream of becoming a hacker,developer or forensic expert 
-                  I make make one of the best wallpapersfor the PC.
-                </span>
+                <img src="Act Like a Noob, Play Like a Hacker 🎮🖤.jpg" alt="Desktop wallpaper design with a dark, hacker-themed visual composition" width="1200" height="1600" loading="lazy" />
+                <span class="title">Cybersecurity Wallpaper Series</span>
+                <span class="caption">A series of desktop wallpapers designed for students and professionals in computing, development, and digital forensics. Each piece combines typography and imagery suited to a technical workspace.</span>
               </button>
             </li>
             <li>
               <button type="button" class="poster-card" data-poster="stamp">
-                <img src="Hacker Room Wallpaper.jpg" alt="own PC as a master" width="1200" height="1600" loading="lazy" />
-                <span class="title">IT favourite</span>
-                <span class="caption">Creating speculating posters to scare away non IT guys who always
-                  post their faces and girlfriends,but a real man posts scary memes,gaming images,or qoutes from legends.</span>
+                <img src="samkil studios.png" alt="Dark desktop wallpaper featuring a stylised hacker room illustration" width="1200" height="1600" loading="lazy" />
+                <span class="title">Graduation,Birthday and events</span>
+                <span class="caption">High quality posters billboards and cards for your events.The Birthday cards and posters available, Graduation with new design model, Events including church services, music launch, Christmas reach out enjoy our sevices</span>
               </button>
             </li>
             <li>
               <button type="button" class="poster-card" data-poster="desk">
-                <img src="unnamed.webp" alt="outdoor" width="1200" height="1600" loading="lazy" />
-                <span class="title">Studio/politics/billboards and branding</span>
-                <span class="caption">we create posters,magazines,cloth branding and even billboards for all our customers.Our 
-                  prices are cheap and we allow installments,depending on the weight of the job.
-                </span>
+                <img src="unnamed.webp" alt="Printed poster, billboard, and branded apparel design mockups" width="1200" height="1600" loading="lazy" />
+                <span class="title">Branding, Posters &amp; Billboards</span>
+                <span class="caption">Design services covering posters, magazines, apparel branding, and billboards. Scope, pricing, and payment terms are agreed with each client based on project requirements and timeline.</span>
               </button>
             </li>
           </ul>
@@ -1249,7 +1347,7 @@
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               <div>
                 <p class="label">Phone</p>
-                <a href="tel:+254742231190">+254 742 231 190</a>
+                <a href="tel:+254118496467">+254 118 496 467</a>
               </div>
             </li>
             <li>
@@ -1260,41 +1358,56 @@
               </div>
             </li>
           </ul>
+
+          <!-- Social cards -->
+          <ul class="contact-list" aria-label="Social links">
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+              <div>
+                <p class="label">LinkedIn</p>
+                <a href="https://www.linkedin.com/in/samuel-kilonzo-b79168407" target="_blank" rel="noopener noreferrer">Samuel Kilonzo</a>
+              </div>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+              </svg>
+              <div>
+                <p class="label">WhatsApp</p>
+                <a href="https://wa.me/254118496467" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+              </div>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+              <div>
+                <p class="label">Facebook</p>
+                <a href="https://www.facebook.com/share/1A5PAJ1KAt/" target="_blank" rel="noopener noreferrer">Samuel Kilonzo</a>
+              </div>
+            </li>
+          </ul>
+
           <div class="contact-actions">
+            <a href="my CV.pdf" download="Samuel-Kilonzo-Mutemi-CV.pdf" class="btn btn-outline-ink">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download CV
+            </a>
             <button type="button" class="btn btn-ink" id="copy-email">
               <svg class="icon" id="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
               <span id="copy-label">Copy email</span>
             </button>
           </div>
         </div>
-
-        <form class="contact-form" id="contact-form">
-          <p class="form-title">Send a message</p>
-          <p class="form-hint">Opens your email app with the note filled in.</p>
-          <div class="form-row">
-            <div class="form-field">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="name" autocomplete="name" required />
-            </div>
-            <div class="form-field">
-              <label for="email">Your email</label>
-              <input type="email" id="email" name="email" autocomplete="email" required />
-            </div>
-          </div>
-          <div class="form-field" style="margin-top:1.25rem">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="6" required></textarea>
-          </div>
-          <button type="submit" class="btn btn-default btn-lg" style="margin-top:1.5rem">Compose email</button>
-        </form>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>SAMKIL · Samuel Kilonzo Mutemi</p>
-      <p>References available upon request.</p>
+      <p>©️SAMKIL · Samuel Kilonzo Mutemi 2026</p>
     </div>
   </footer>
 
@@ -1314,26 +1427,6 @@
 
   <script>
     (function () {
-      const posters = {
-        weave: {
-          title: "Kiondo weave study",
-          caption: "Texture-led poster work from sisal and dyed fiber — pattern as the whole message.",
-          image: "images/poster-weave.jpg",
-          alt: "Close-up of woven sisal fibers in cream, charcoal, and burnt sienna"
-        },
-        stamp: {
-          title: "Eastern Kenya mark",
-          caption: "Screenprint-style composition with a circular stamp and contour lines.",
-          image: "images/poster-stamp.jpg",
-          alt: "Abstract ink and screenprint composition in charcoal, cream, and sienna"
-        },
-        desk: {
-          title: "Studio still",
-          caption: "Cut paper, ink, and earth-tone swatches — the working table behind the posters.",
-          image: "images/poster-desk.jpg",
-          alt: "Graphic design desk still life with paper, ruler, ink, and color swatches"
-        }
-      };
 
       // Header scroll
       const header = document.getElementById("site-header");
@@ -1430,16 +1523,22 @@
         }
       });
 
-      // Contact form
-      document.getElementById("contact-form").addEventListener("submit", function (e) {
-        e.preventDefault();
-        const name = document.getElementById("name").value.trim();
-        const email = document.getElementById("email").value.trim();
-        const message = document.getElementById("message").value.trim();
-        const subject = encodeURIComponent("Hello Samuel — " + (name || "portfolio"));
-        const body = encodeURIComponent(message + "\n\n— " + name + "\n" + email);
-        window.location.href = "mailto:samkil00mute@gmail.com?subject=" + subject + "&body=" + body;
-      });
+      // Theme toggle
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("theme-toggle");
+      function syncThemeLabel() {
+        var isLight = root.getAttribute("data-theme") === "light";
+        themeBtn.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
+      }
+      if (themeBtn) {
+        syncThemeLabel();
+        themeBtn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("samkil-theme", next); } catch (e) {}
+          syncThemeLabel();
+        });
+      }
     })();
   </script>
 </body>
